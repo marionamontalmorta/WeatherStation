@@ -1,0 +1,53 @@
+classDiagram
+    class Subject {
+        <<interface>>
+        +registerObserver(Observer o) void
+        +removeObserver(Observer o) void
+        +notifyObservers() void
+    }
+    class Observer {
+        <<interface>>
+        +update(double temperature, double humidity, double pressure) void
+    }
+    class WeatherStation {
+        -List~Observer~ observers
+        -double temperature
+        -double humidity
+        -double pressure
+        +registerObserver(Observer o) void
+        +removeObserver(Observer o) void
+        +notifyObservers() void
+        +setMeasurements(double temperature, double humidity, double pressure) void
+    }
+    class CurrentConditionsDisplay {
+        +update(double temperature, double humidity, double pressure) void
+        +display(double temperature, double humidity, double pressure) void
+    }
+    class TemperatureAlert {
+        +update(double temperature, double humidity, double pressure) void
+        +checkTemperature(double temperature) void
+    }
+    class TemperatureStatistics {
+        -double min
+        -double max
+        -double sum
+        -int count
+        +update(double temperature, double humidity, double pressure) void
+    }
+    class WeatherDataGenerator {
+        -double t
+        +getValues() double[]
+    }
+    class Main {
+        +main(String[] args)$ void
+    }
+    Subject <|.. WeatherStation : implements
+    Observer <|.. CurrentConditionsDisplay : implements
+    Observer <|.. TemperatureAlert : implements
+    Observer <|.. TemperatureStatistics : implements
+    WeatherStation "1" --> "*" Observer : observers
+    Main ..> WeatherStation : creates
+    Main ..> WeatherDataGenerator : uses
+    Main ..> CurrentConditionsDisplay : creates
+    Main ..> TemperatureAlert : creates
+    Main ..> TemperatureStatistics : creates
